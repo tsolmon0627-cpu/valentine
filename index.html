@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Will you be my Valentine? 💗</title>
+  <style>
+    :root{
+      --bg:#ffd6e7;
+      --card:#fff0f6;
+      --accent:#ff3b7a;
+      --accent2:#ff6fa3;
+      --text:#4a2b37;
+      --shadow: 0 20px 60px rgba(255,59,122,.18);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.6), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.55), transparent 45%),
+        radial-gradient(circle at 40% 90%, rgba(255,255,255,.4), transparent 45%),
+        var(--bg);
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      overflow:hidden;
+    }
+
+    .hearts{
+      position:fixed; inset:0; pointer-events:none; opacity:.25;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,59,122,.35) 0 6px, transparent 7px),
+        radial-gradient(circle at 70% 15%, rgba(255,59,122,.25) 0 5px, transparent 6px),
+        radial-gradient(circle at 90% 55%, rgba(255,59,122,.25) 0 5px, transparent 6px),
+        radial-gradient(circle at 25% 75%, rgba(255,59,122,.20) 0 6px, transparent 7px),
+        radial-gradient(circle at 55% 85%, rgba(255,59,122,.18) 0 5px, transparent 6px);
+      filter: blur(.2px);
+    }
+
+    .wrap{
+      width:min(860px, 92vw);
+      padding:18px;
+      display:grid;
+      place-items:center;
+    }
+
+    .card{
+      width:100%;
+      background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.55));
+      border: 2px solid rgba(255,59,122,.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 34px 26px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .ribbon{
+      position:absolute;
+      inset:-80px -120px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,59,122,.18));
+      transform: rotate(25deg);
+      border-radius: 42px;
+      filter: blur(.2px);
+    }
+
+    .title{
+      text-align:center;
+      margin: 6px 0 6px;
+      font-weight:800;
+      letter-spacing:.3px;
+      font-size: clamp(26px, 4.2vw, 44px);
+      color: var(--accent);
+      text-shadow: 0 8px 20px rgba(255,59,122,.22);
+    }
+    .subtitle{
+      text-align:center;
+      margin: 0 0 18px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      opacity:.9;
+    }
+
+    .bubble{
+      margin: 18px auto 22px;
+      width: min(520px, 100%);
+      background: rgba(255,255,255,.65);
+      border: 1px dashed rgba(255,59,122,.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align:center;
+      line-height:1.35;
+    }
+    .bubble b{ color: var(--accent); }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding-top:10px;
+    }
+
+    button{
+      appearance:none;
+      border:0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight:800;
+      font-size: 16px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      user-select:none;
+    }
+    .yes{
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      color:white;
+      box-shadow: 0 14px 28px rgba(255,59,122,.28);
+    }
+    .yes:hover{ transform: translateY(-1px) scale(1.02); }
+    .yes:active{ transform: translateY(0) scale(.99); }
+
+    /* No button will move away */
+    .no{
+      position:relative;
+      background: rgba(255,255,255,.7);
+      color: var(--text);
+      border: 2px solid rgba(255,59,122,.25);
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+    }
+    .no:hover{ filter: brightness(1.02); }
+
+    .footer{
+      text-align:center;
+      margin-top: 16px;
+      font-size: 12px;
+      opacity:.75;
+    }
+
+    /* Modal (image reveal) */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 22px;
+      background: rgba(20,10,14,.55);
+      backdrop-filter: blur(6px);
+      z-index:1000;
+    }
+    .modal.open{ display:flex; }
+
+    .modal-card{
+      width:min(820px, 95vw);
+      background: rgba(255,240,246,.92);
+      border: 2px solid rgba(255,255,255,.65);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.25);
+      overflow:hidden;
+      position:relative;
+    }
+    .modal-top{
+      padding: 14px 16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom: 1px solid rgba(255,59,122,.18);
+    }
+    .modal-top .msg{
+      font-weight:800;
+      color: var(--accent);
+      letter-spacing:.2px;
+    }
+    .close{
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,59,122,.25);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+    .img-wrap{
+      padding: 16px;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(circle at 50% 10%, rgba(255,255,255,.75), rgba(255,214,231,.6));
+    }
+    img{
+      width:100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(255,59,122,.18);
+      box-shadow: 0 18px 50px rgba(255,59,122,.18);
+      background:white;
+    }
+
+    /* Small “cute wiggle” */
+    .wiggle{
+      animation: wiggle .6s ease both;
+    }
+    @keyframes wiggle{
+      0%{ transform: rotate(0deg); }
+      25%{ transform: rotate(2deg); }
+      50%{ transform: rotate(-2deg); }
+      75%{ transform: rotate(1deg); }
+      100%{ transform: rotate(0deg); }
+    }
+
+    /* Make sure we can move the No button around within the card */
+    .card-inner{
+      position:relative;
+      width:100%;
+      min-height: 260px;
+      display:grid;
+      place-items:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Valentine Invitation">
+      <div class="ribbon" aria-hidden="true"></div>
+
+      <h1 class="title">Will you be my Valentine? 💗</h1>
+      <p class="subtitle">I have a tiny secret plan for us…</p>
+
+      <div class="card-inner">
+        <div class="bubble">
+          Choose wisely 😌<br/>
+          <span style="opacity:.9">Hint: <b>Yes</b> unlocks something cute.</span>
+        </div>
+
+        <div class="buttons" aria-label="Choices">
+          <button class="yes" id="yesBtn" type="button">Yes ✅</button>
+          <button class="no" id="noBtn" type="button" aria-label="No (not available)">No 🙃</button>
+        </div>
+      </div>
+
+      <div class="footer">made with 💘</div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Surprise image">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="msg">Yay! Here’s our plan 🥰</div>
+        <button class="close" id="closeBtn" type="button">Close</button>
+      </div>
+      <div class="img-wrap">
+        <img id="surpriseImg" alt="Valentine invite image" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Set this to your uploaded image filename placed next to index.html
+    // Example: "624AC1FB-7CC2-4F17-AC46-4E559DE40E7D.jpeg"
+    const IMAGE_SRC = "uuriivaletine.jpg";
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn  = document.getElementById("noBtn");
+    const modal  = document.getElementById("modal");
+    const closeBtn = document.getElementById("closeBtn");
+    const img = document.getElementById("surpriseImg");
+
+    img.src = IMAGE_SRC;
+
+    // Open modal on YES
+    yesBtn.addEventListener("click", () => {
+      modal.classList.add("open");
+      document.querySelector(".card").classList.add("wiggle");
+      setTimeout(() => document.querySelector(".card").classList.remove("wiggle"), 650);
+    });
+
+    // Close modal
+    const closeModal = () => modal.classList.remove("open");
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // 🚫 Make NO unclickable by making it run away
+    // Moves within viewport randomly (still stays visible)
+    function moveNoButton() {
+      const padding = 18;
+      const btnRect = noBtn.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      const maxX = vw - btnRect.width - padding;
+      const maxY = vh - btnRect.height - padding;
+
+      const x = Math.max(padding, Math.floor(Math.random() * maxX));
+      const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.zIndex = 999;
+    }
+
+    // Trigger on hover, focus, touch, and near-pointer movement
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousemove", moveNoButton);
+    noBtn.addEventListener("focus", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+
+    // Extra: if user tries to click it, it escapes again
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // Start with a small tease move after load
+    window.addEventListener("load", () => {
+      setTimeout(() => moveNoButton(), 600);
+    });
+  </script>
+</body>
+</html>
